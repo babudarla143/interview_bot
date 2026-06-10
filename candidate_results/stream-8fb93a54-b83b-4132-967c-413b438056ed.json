@@ -1,0 +1,19 @@
+{
+    "candidate_name": "stream-8fb93a54-b83b-4132-967c-413b438056ed",
+    "evaluations": [
+        {
+            "question": "Good Afternoon. Welcome to the interview session. I hope you're having a great day. Can you walk me through your background and experience?",
+            "answer": "Kaushik, I have completed my bachelor's in engineering, electronics and communication.",
+            "score": 2,
+            "feedback": "Lacks relevant experience and technical depth.",
+            "evaluated_at": "2026-06-01T07:53:55.984639"
+        },
+        {
+            "question": "I see you have a strong background in electronics and communication engineering, and you've also mentioned experience with AI/ML and full-stack technologies. Can you tell me more about your project \"PixelstoPrognosis: Lung Cancer Detection\" and how you utilized Python, OpenCV, Django, and TensorFlow to develop a platform for early lung cancer prediction?",
+            "answer": "Ante video kottiddu LLM connection undi undi untadi",
+            "score": 1,
+            "feedback": "Irrelevant and incomplete response.",
+            "evaluated_at": "2026-06-01T07:54:35.517449"
+        }
+    ]
+}

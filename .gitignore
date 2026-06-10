@@ -1,0 +1,15 @@
+sessions/
+shared_state/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+.env/
+venv/.env
+.env
+.env
+.env
+.env
+frontend/.env

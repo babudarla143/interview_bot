@@ -1,0 +1,96 @@
+{
+    "candidate_name": "stream-4227fff1-aabd-43f1-b187-7845c807c97d",
+    "evaluations": [
+        {
+            "question": "Good Night. Welcome aboard. Let's start by getting to know you better. Could you provide a brief introduction about yourself?",
+            "answer": "Ya, I am Haribabu, I am from",
+            "score": 2,
+            "feedback": "Introduction is incomplete and lacks professional tone.",
+            "evaluated_at": "2026-06-04T16:16:10.446245"
+        },
+        {
+            "question": "It seems like we just started the interview and you provided a brief introduction about yourself, but it was a bit incomplete. Let's try to expand on that. Can you tell me a little bit about your educational background and how you became interested in AI and software engineering?",
+            "answer": "Yeah, uh I have graduated in Babarla Engineering College, the streaming of data science. Uh I got I currently working as a AML engineer in the Nayuti climate and ecosystem. Mostly I have worked on the LLMs and rag pipelines and multilingual voice models and agentic AI. I have worked on three projects. Uh that is Pragati, Gramsati and one more thing is call bot. Uh moreover I'm mostly interested in AML part and",
+            "score": 6,
+            "feedback": "Lacks clarity and completeness in educational background and career details.",
+            "evaluated_at": "2026-06-04T16:17:08.242708"
+        },
+        {
+            "question": "You've mentioned working on several projects, including Pragati, Gramsati, and a call bot, utilizing technologies like LLMs, RAG pipelines, and multilingual voice models. Can you elaborate on one of these projects, such as Pragati, and walk me through your role, the challenges you faced, and how you overcame them?",
+            "answer": "Yeah, uh, Pragati is a artificial intelligence model that are included providing the advisories for a farmer in a real time. We have built a internal weather bot that is getting weather particularly like a village. If we send the village or lat long of that village, it will get the weather related to that village and using the crop stage and crop crop name and weather we are providing the advisory using RAG application RAG augmented",
+            "score": 6,
+            "feedback": "Lack of clarity and technical depth in explanation.",
+            "evaluated_at": "2026-06-04T16:18:11.909548"
+        },
+        {
+            "question": "You've mentioned using RAG application for providing advisories in the Pragati project. Can you explain how you fine-tuned the LLMs for this specific use case, and what kind of data did you use for training and evaluation?",
+            "answer": "Yeah, uh, in the first phase we have, we have introduced like, uh, mention, uh, list of selecting, uh, list of selecting, uh.",
+            "score": 2,
+            "feedback": "Lack of clarity and technical depth.",
+            "evaluated_at": "2026-06-04T16:18:47.397672"
+        },
+        {
+            "question": "It seems like you're having a bit of trouble explaining the fine-tuning process of LLMs for the Pragati project. Let's take a step back and try to simplify it. Can you tell me what kind of data you used to train and evaluate the LLMs for this specific use case, such as agricultural datasets or other relevant sources?",
+            "answer": "Okay, in the first version, I have used, uh, website is published to the government. So they are using some advisories, they are generated more of the advisories. Uh, little bit like, uh, 5K. Using that 5K data set, I have fine-tuned using Laura. Uh, Laura is used to, uh, use only some models, uh, some ten sorts in the model. So, I have used the model like Mistral 7B model.",
+            "score": 6,
+            "feedback": "Partial understanding, lacks clarity and specific details.",
+            "evaluated_at": "2026-06-04T16:19:47.674874"
+        },
+        {
+            "question": "You've mentioned using a 5K dataset to fine-tune the LLMs for the Pragati project, and you've also mentioned using the Mistral 7B model. Can you tell me more about how you evaluated the performance of the fine-tuned model, such as what metrics you used and what kind of results you achieved?",
+            "answer": "Okay, for the evolution of matrix, I used to, I used a recall @recall and @blue and comparing with original answer and accuracy based. I have evaluated and I got 90% accuracy in the training and those are mostly matched with crop and crop stage and advisory is also same as I expected.",
+            "score": 4,
+            "feedback": "Lack of clarity and technical depth in evaluation metrics and results.",
+            "evaluated_at": "2026-06-04T16:20:42.076944"
+        },
+        {
+            "question": "You've mentioned achieving 90% accuracy in the training of the fine-tuned model for the Pragati project. Can you tell me more about how you handled any potential overfitting or underfitting issues that may have arisen during the training process, and what techniques you used to ensure the model generalized well to new, unseen data?",
+            "answer": "So actually I have used SFT, uh, supervisor learning model and reinforcement learning model. So in that fine tuning process, uh, in the fine tuning process I have combined the PEFT, uh, performance based PEFT model and, uh,",
+            "score": 2,
+            "feedback": "Lack of clarity and technical depth in addressing overfitting and underfitting.",
+            "evaluated_at": "2026-06-04T16:21:30.611604"
+        },
+        {
+            "question": "It seems like you're having a bit of trouble explaining the techniques you used to handle overfitting and underfitting in the fine-tuning process of the LLMs for the Pragati project. Let's try to simplify it. Can you tell me what you understand by overfitting and underfitting in the context of machine learning models, and how you would generally approach addressing these issues?",
+            "answer": "So generally, underfitting is like when we are training the model, the model not learning anything, that is considered as underfitting. And overfitting is model is trained overly. So in the training of my model, I haven't faced any underfitting or overfitting. And moreover, I have get the more accuracy.",
+            "score": 4,
+            "feedback": "Lack of technical depth and incomplete explanation.",
+            "evaluated_at": "2026-06-04T16:22:29.855470"
+        },
+        {
+            "question": "You've provided a basic understanding of underfitting and overfitting, but it seems like you haven't directly addressed how you would approach handling these issues in a real-world scenario. Can you tell me about a specific technique or method you would use to prevent overfitting in a machine learning model, such as regularization, dropout, or early stopping?",
+            "answer": "Yeah, I have used regularization and early stopping, and in that also I have calculated the precision recall and F1 score. Using that F1 score and precision recall, I have got the 90% accuracy and moreover I have calculated the training data and testing data. So the training data is mostly training and testing data is mostly nearly, then we can consider as a model. is perfect",
+            "score": 6,
+            "feedback": "Lacks clarity and technical depth in explaining overfitting prevention techniques.",
+            "evaluated_at": "2026-06-04T16:23:31.098703"
+        },
+        {
+            "question": "You've mentioned using regularization and early stopping to prevent overfitting in your machine learning models. Can you explain how you would implement dropout as an additional technique to prevent overfitting, and how you would determine the optimal dropout rate for a given model?",
+            "answer": "Uh, can we move forward for another question? Uh, it's",
+            "score": 1,
+            "feedback": "Failed to address the question.",
+            "evaluated_at": "2026-06-04T16:24:05.045980"
+        },
+        {
+            "question": "It seems like you're having a bit of trouble with the current question, so let's move on to something else. I noticed that you have experience with computer vision, specifically with projects like CROPIC Demo, which involves real-time pest and disease detection. Can you tell me more about how you approached the image processing and object detection aspects of this project, and what kind of algorithms or techniques you used to achieve accurate results?",
+            "answer": "Yeah, in the vision models, we have explored the multiple models in the deep learning like ResNet, EfficientNet, and in EfficientNet also we have 7 models and VGG and more, more models. In that also we have tried with trial and error method. In the trial and error method, we have finding the to find the best model which is working perfect. After All this trying we have go with the yellow mode you will only",
+            "score": 4,
+            "feedback": "Lacks technical depth and clarity in explanation.",
+            "evaluated_at": "2026-06-04T16:25:14.820553"
+        },
+        {
+            "question": "It seems like you've had a chance to work on various computer vision projects, including CROPIC Demo. You mentioned using YOLO, but it seems like there was a bit of confusion in your previous answer. Can you clarify what you mean by \"yellow mode\" and how you actually utilized YOLO or other object detection algorithms in the CROPIC Demo project to achieve real-time pest and disease detection?",
+            "answer": "So in the YOLO model, we have the defined models are detected by the annotation. So those I have collected so many data sets. In that data sets, I have annotated manually for where the pest and disease are included in the image. So after that, I have tried using YOLO model using specific commands. The YOLO is open source available that YOLO model, YOLO organization providing to train the model.",
+            "score": 6,
+            "feedback": "Lacks clarity and technical depth in explaining YOLO utilization.",
+            "evaluated_at": "2026-06-04T16:26:20.798750"
+        },
+        {
+            "question": "It seems like you've had a chance to work on various computer vision projects, including CROPIC Demo, and you've utilized YOLO for object detection. Can you tell me more about how you handled the annotation process for the datasets, and what kind of tools or techniques you used to annotate the images for pest and disease detection?",
+            "answer": "Can we move forward another question?",
+            "score": 1,
+            "feedback": "Failed to address the question.",
+            "evaluated_at": "2026-06-04T16:26:56.195774"
+        }
+    ]
+}

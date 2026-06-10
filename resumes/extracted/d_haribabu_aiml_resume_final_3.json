@@ -1,0 +1,268 @@
+{
+  "meta": {
+    "source_file": "d_haribabu_aiml_resume_final.pdf",
+    "file_type": "PDF",
+    "extracted_at": "2026-06-04T22:00:01"
+  },
+  "name": "Darla Hari Babu",
+  "current_title": "Software Engineer | AI & Search Systems | Full-Stack + ML Developer",
+  "contact": {
+    "email": [
+      "dbabudarla@gmail.com"
+    ],
+    "phone": [
+      "+91 6305251679"
+    ],
+    "address": "",
+    "social_media": {
+      "linkedin": "darla-hari-babu"
+    }
+  },
+  "summary": "AI engineer with 1 year of experience building production-ready systems across NLP, computer vision, voic e AI, and agentic workflows. Hands-on with ML/DL model training, LLM fine-tuning, RAG pipelines (Graph RAG & Hierarchical RAG), multi-agent systems, and ASR/TTS-based voice interfaces. Experienced in wrapping AI into scalable FastAPI services and deploying on AWS using Docker and CI/CD — with a strong focus on solving real-world problems for real users.",
+  "education": [
+    {
+      "institution": "Bapatla Engineering College – Bapatla, Andhra Pradesh",
+      "_raw": "Bapatla Engineering College – Bapatla, Andhra Pradesh Bachelor of Technology (B.Tech) in Data Science | Graduated: 2025 | CGPA: 7.4",
+      "degree": "Bachelor of Technology",
+      "grade": "7.4",
+      "period": "Graduated 2025",
+      "field_of_study": "Data Science"
+    },
+    {
+      "institution": "Government Polytechnic College – Addanki, Andra Pradesh",
+      "_raw": "Government Polytechnic College – Addanki, Andra Pradesh Diploma in Electronics and Communication Engineering | 2017 – 2021 | CGPA: 6.0",
+      "degree": "Diploma in Electronics and Communication Engineering",
+      "grade": "6.0",
+      "period": "2017 – 2021",
+      "field_of_study": "Electronics and Communication Engineering"
+    }
+  ],
+  "skills": {
+    "Programming Languages": [
+      "Python",
+      "SQL",
+      "PostgreSQL"
+    ],
+    "Web & API Development": [
+      "FastAPI",
+      "REST APIs"
+    ],
+    "Machine Learning & AI": [
+      "Machine Learning",
+      "Deep Learning",
+      "NLP",
+      "Computer Vision",
+      "Generative AI",
+      "Agentic AI"
+    ],
+    "LLMs & RAG": [
+      "LLM Fine-tuning",
+      "Graph RAG",
+      "Hierarchical RAG",
+      "Retrieval-Augmented Generation",
+      "Prompt Engineering"
+    ],
+    "Voice & Speech AI": [
+      "ASR",
+      "TTS",
+      "Translation Pipelines",
+      "Multilingual Voice Systems",
+      "Sarvam AI"
+    ],
+    "Computer Vision": [
+      "YOLO",
+      "EfficientNet",
+      "ResNet",
+      "DenseNet",
+      "SAM",
+      "Real-time Object Detection"
+    ],
+    "DevOps & Cloud": [
+      "Docker",
+      "AWS EC2",
+      "Jenkins",
+      "Ansible",
+      "CI/CD Pipelines"
+    ],
+    "Tools & Frameworks": [
+      "LangChain",
+      "Vector Databases",
+      "FastAPI",
+      "Git"
+    ]
+  },
+  "projects": [
+    {
+      "name": "1. Pragathi.ai – AI Powered Agricultural Advisory System",
+      "tech_stack": [
+        "FastAPI",
+        "RAG",
+        "Graph RAG",
+        "Hierarchical RAG",
+        "Aksara (Fine-tuned)",
+        "Sarvam AI",
+        "Custom TTS"
+      ],
+      "highlights": [
+        "Built a production-ready agricultural advisory platform that delivers personalized crop guidance based on crop type, growth stage, location, and date — actively used by real farmers in the field.",
+        "Implemented daily, voice-based, and district-level advisory systems using RAG, Graph RAG, and Hierarchical RAG pipelines to ensure responses are accurate, context-aware, and grounded in domain knowledge.",
+        "Fine-tuned Aksara LLM on agricultural datasets to make the model more reliable and precise for regional farming advisory use cases.",
+        "Integrated Sarvam AI alongside a custom-built TTS and translation pipeline to enable natural, multilingual voice interactions for farmers in their native language.",
+        "Built and deployed the entire backend using FastAPI, ensuring scalable and real-time delivery of AI-generated advisories.",
+        "Containerized the full application using Docker and deployed it on AWS EC2, then built a complete CI/CD pipeline using Jenkins to automate testing and deployment with zero downtime."
+      ],
+      "_raw": "1. Pragathi.ai – AI Powered Agricultural Advisory System • Built a production-ready agricultural advisory platform that delivers personalized crop guidance based on crop type, growth stage, location, and date — actively used by real farmers in the field. • Implemented daily, voice-based, and district-level advisory systems using RAG, Graph RAG, and Hierarchical RAG pipelines to ensure responses are accurate, context-aware, and grounded in domain knowledge. • Fine-tuned Aksara LLM on agricultural datasets to make the model more reliable and precise for regional farming advisory use cases. • Integrated Sarvam AI alongside a custom-built TTS and translation pipeline to enable natural, multilingual voice interactions for farmers in their native language. • Built and deployed the entire backend using FastAPI, ensuring scalable and real-time delivery of AI-generated advisories. • Containerized the full application using Docker and deployed it on AWS EC2, then built a complete CI/CD pipeline using Jenkins to automate testing and deployment with zero downtime. Tech Stack: FastAPI · RAG · Graph RAG · Hierarchical RAG · Aksara (Fine-tuned) · Sarvam AI · Custom TTS · ASR · Translation Pipeline · Docker · AWS EC2 · Jenkins"
+    },
+    {
+      "name": "2. CROPIC Demo – Real-Time Pest & Disease Detection System",
+      "tech_stack": [
+        "YOLO",
+        "EfficientNet",
+        "ResNet",
+        "DenseNet",
+        "Computer Vision",
+        "Docker",
+        "AWS EC2",
+        "Jenkins"
+      ],
+      "highlights": [
+        "Built a real-time computer vision system that detects pests, insects, and crop diseases directly from crop images, enabling farmers to get instant diagnosis in the field.",
+        "Applied YOLO models for fast and accurate pest and insect detection, optimized for real-time inference without compromising on accuracy.",
+        "Trained and evaluated EfficientNet, ResNet, and DenseNet models for crop disease classification, selecting the best performing architecture for production deployment.",
+        "Containerized the full application using Docker and deployed it on AWS EC2, then built a complete CI/CD pipeline using"
+      ],
+      "_raw": "2. CROPIC Demo – Real-Time Pest & Disease Detection System • Built a real-time computer vision system that detects pests, insects, and crop diseases directly from crop images, enabling farmers to get instant diagnosis in the field. • Applied YOLO models for fast and accurate pest and insect detection, optimized for real-time inference without compromising on accuracy. • Trained and evaluated EfficientNet, ResNet, and DenseNet models for crop disease classification, selecting the best performing architecture for production deployment. • Containerized the full application using Docker and deployed it on AWS EC2, then built a complete CI/CD pipeline using Jenkins to automate testing and deployment with zero downtime. Tech Stack: YOLO · EfficientNet · ResNet · DenseNet · Computer Vision · Docker · AWS EC2 · Jenkins"
+    },
+    {
+      "name": "3. Internal File & Folder Sharing System",
+      "tech_stack": [
+        "Python",
+        "Cross-Platform Desktop Development",
+        "Windows",
+        "Linux",
+        "Secure File Transfer",
+        "Docker",
+        "AWS EC2"
+      ],
+      "highlights": [
+        "Designed and built a secure internal file and folder sharing system for organizations, ensuring sensitive data stays within the network and never gets exposed to external services.",
+        "Developed cross-platform desktop applications for both Windows and Linux, providing a smooth and consistent file sharing experience across different operating environments.",
+        "Implemented security-first architecture to protect shared files and folders from unauthorized access, making it a reliable solution for internal data transfer within teams.",
+        "Containerized the full application using Docker and deployed it on AWS EC2, then built a complete CI/CD pipeline using"
+      ],
+      "_raw": "3. Internal File & Folder Sharing System • Designed and built a secure internal file and folder sharing system for organizations, ensuring sensitive data stays within the network and never gets exposed to external services. • Developed cross-platform desktop applications for both Windows and Linux, providing a smooth and consistent file sharing experience across different operating environments. • Implemented security-first architecture to protect shared files and folders from unauthorized access, making it a reliable solution for internal data transfer within teams. • Containerized the full application using Docker and deployed it on AWS EC2, then built a complete CI/CD pipeline using Jenkins to automate testing and deployment with zero downtime. Tech Stack: Python · Cross-Platform Desktop Development · Windows · Linux · Secure File Transfer · Docker · AWS EC2 · Jenkins"
+    },
+    {
+      "name": "4. Artificial Intelligence IVR Call Bot",
+      "tech_stack": [
+        "Sarvam AI",
+        "ASR",
+        "TTS",
+        "Translation",
+        "RAG",
+        "Schema-based Retrieval",
+        "Agentic AI",
+        "Master"
+      ],
+      "highlights": [
+        "Built a fully automated IVR system using Sarvam AI APIs that handles real-time multilingual voice interactions — allowing users to speak and receive responses naturally in their own language.",
+        "Developed and deployed a custom end-to-end voice pipeline by integrating ASR, TTS, and translation models from scratch, generating natural, human-like voice responses without relying entirely on third-party APIs.",
+        "Designed a master orchestrator that intelligently routes incoming queries to the right AI agent, enabling dynamic and context-aware handling of complex, multi-turn conversations.",
+        "Implemented a schema-based information retrieval system using a RAG approach, allowing the IVR bot to fetch accurate, structured data in real time and deliver precise responses during live calls.",
+        "Enabled seamless two-way voice interaction using speech-to-text and text-to-speech, making the system fully hands- free and accessible for users with low digital literacy.",
+        "Containerized the full application using Docker and deployed it on AWS EC2, then built a complete CI/CD pipeline using Jenkins to automate testing and deployment with zero downtime."
+      ],
+      "_raw": "4. Artificial Intelligence IVR Call Bot • Built a fully automated IVR system using Sarvam AI APIs that handles real-time multilingual voice interactions — allowing users to speak and receive responses naturally in their own language. • Developed and deployed a custom end-to-end voice pipeline by integrating ASR, TTS, and translation models from scratch, generating natural, human-like voice responses without relying entirely on third-party APIs. • Designed a master orchestrator that intelligently routes incoming queries to the right AI agent, enabling dynamic and context-aware handling of complex, multi-turn conversations. • Implemented a schema-based information retrieval system using a RAG approach, allowing the IVR bot to fetch accurate, structured data in real time and deliver precise responses during live calls. • Enabled seamless two-way voice interaction using speech-to-text and text-to-speech, making the system fully hands- free and accessible for users with low digital literacy. • Containerized the full application using Docker and deployed it on AWS EC2, then built a complete CI/CD pipeline using Jenkins to automate testing and deployment with zero downtime. Tech Stack: Sarvam AI · ASR · TTS · Translation · RAG · Schema-based Retrieval · Agentic AI · Master Orchestrator · FastAPI · Docker · AWS EC2 · Jenkins"
+    }
+  ],
+  "experience": [
+    {
+      "period": "May 2025 – Present",
+      "role": "Associate Software Engineer",
+      "company": "Niruthi Climate & Ecosystems Pvt. Ltd. Hyderabad, Telangana",
+      "location": "Hyderabad, Telangana",
+      "responsibilities": [
+        "Built Graph RAG and Hierarchical RAG pipelines to deliver accurate, context-aware crop advisories powered by domain-specific knowledge bases.",
+        "Fine-tuned large language models (LLMs) on agricultural datasets to improve response quality and reliability for real- world farming use cases.",
+        "Designed multi-agent AI systems with a master orchestrator that handles decision-making, routing queries to the right specialized agent and automatically managing complex, multi-step workflows without any manual intervention.",
+        "Built multilingual voice assistants using ASR, TTS, and translation pipelines, allowing farmers to interact naturally in their own language.",
+        "Developed and maintained scalable REST APIs using FastAPI to serve ML model predictions in real time.",
+        "Trained and deployed YOLO models for real-time crop pest and disease detection, and used SAM for automated image labeling to speed up data preparation.",
+        "Containerized all ML and AI services using Docker and deployed them on AWS EC2 for stable, scalable production environments."
+      ],
+      "_raw": "1. Associate Software Engineer Niruthi Climate & Ecosystems Pvt. Ltd. | May 2025 – Present | Hyderabad, Telangana • Built Graph RAG and Hierarchical RAG pipelines to deliver accurate, context-aware crop advisories powered by domain-specific knowledge bases. • Fine-tuned large language models (LLMs) on agricultural datasets to improve response quality and reliability for real- world farming use cases. • Designed multi-agent AI systems with a master orchestrator that handles decision-making, routing queries to the right specialized agent and automatically managing complex, multi-step workflows without any manual intervention. • Built multilingual voice assistants using ASR, TTS, and translation pipelines, allowing farmers to interact naturally in their own language. • Developed and maintained scalable REST APIs using FastAPI to serve ML model predictions in real time. • Trained and deployed YOLO models for real-time crop pest and disease detection, and used SAM for automated image labeling to speed up data preparation. • Containerized all ML and AI services using Docker and deployed them on AWS EC2 for stable, scalable production environments."
+    },
+    {
+      "period": "Feb 2025 – Apr 2025",
+      "role": "AI Intern",
+      "company": "Niruthi Climate & Ecosystems Pvt. Ltd.",
+      "responsibilities": [
+        "Developed models to predict climate risk, prepared and refined data for training, ran simulation processes, and built automated workflows for ML tasks."
+      ],
+      "_raw": "2. AI Intern Niruthi Climate & Ecosystems Pvt. Ltd. | Feb 2025 – Apr 2025 • Developed models to predict climate risk, prepared and refined data for training, ran simulation processes, and built automated workflows for ML tasks."
+    },
+    {
+      "period": "May 2023",
+      "role": "Ethical Hacking Internship",
+      "company": "Supraja Technologies",
+      "responsibilities": [
+        "Performed vulnerability assessments and penetration testing on networks and web applications.",
+        "Identified and mitigated security flaws using Nmap, Metasploit, Burp Suite, and Wireshark.",
+        "Assisted in conaiguring Firewalls, IDS/IPS systems, and secure network architectures."
+      ],
+      "_raw": "3. Ethical Hacking Internship Supraja Technologies | May 2023 • Performed vulnerability assessments and penetration testing on networks and web applications. • Identified and mitigated security flaws using Nmap, Metasploit, Burp Suite, and Wireshark. • Assisted in conaiguring Firewalls, IDS/IPS systems, and secure network architectures."
+    }
+  ],
+  "achievements": [
+    "Awarded the Niruthi Difference Maker recognition (Honored Mention) for Q3 July–September",
+    "2025, acknowledged by the Co-Founder & CEO for outstanding contributions that went beyond expectations.",
+    "Achieved 1st rank in a competitive 24-hour Hackathon conducted by Supraja Technologies in Digital",
+    "Forensics.",
+    "showcasing exceptional problem-solving and technical skills, earning an Excellence Certiaicate and an internship offer in Cybersecurity.",
+    "Achieved 7th rank in another Hackathon by the same organization, further demonstrating expertise.",
+    "Led project team at Supraja internship, overseeing tasks, coordinating efforts, and ensuring project",
+    "Objectives."
+  ],
+  "certifications": [
+    {
+      "title": "The Joy of Computing Using Python – NPTEL",
+      "year": "2024",
+      "issuer": "NPTEL"
+    },
+    {
+      "title": "SQL (Basic) – IBM",
+      "year": "2024",
+      "issuer": "IBM"
+    },
+    {
+      "title": "Switching and Routing – Cisco",
+      "year": "2024",
+      "issuer": "Cisco"
+    },
+    {
+      "title": "Python Coding – T-Machines Pvt Ltd",
+      "year": "2024"
+    },
+    {
+      "title": "AI&ML – Intern Niruthi Climate & Ecosystem",
+      "year": "2025",
+      "issuer": "Intern Niruthi Climate & Ecosystem"
+    }
+  ],
+  "soft_skills": [
+    "Project Management",
+    "Team Leadership",
+    "Adaptability",
+    "Training & Mentorship",
+    "Problem Solving",
+    "Decision Making",
+    "Cross-functional Collaboration"
+  ],
+  "hobbies_interests": [
+    "Sports: Badminton",
+    "Volleyball",
+    "Cricket",
+    "Carroms",
+    "Creative: Passionate about inventing and building new things — which naturally extends into how I approach engineering problems at work"
+  ]
+}

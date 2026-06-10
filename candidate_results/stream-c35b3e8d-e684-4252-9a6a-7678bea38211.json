@@ -1,0 +1,12 @@
+{
+    "candidate_name": "stream-c35b3e8d-e684-4252-9a6a-7678bea38211",
+    "evaluations": [
+        {
+            "question": "Good Night. Welcome, and thank you for taking the time to speak with us today. Can you describe your background and what brings you here today?",
+            "answer": "Hello",
+            "score": 1,
+            "feedback": "Incomplete answer, lacks background information.",
+            "evaluated_at": "2026-06-04T16:12:59.444806"
+        }
+    ]
+}

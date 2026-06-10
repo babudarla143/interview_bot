@@ -1,0 +1,54 @@
+{
+    "candidate_name": "stream-bd86ab06-832e-427b-af9e-63bc7a07e321",
+    "evaluations": [
+        {
+            "question": "Good Afternoon. Welcome aboard. Let's start by getting to know you better. Can you walk me through your background and experience?",
+            "answer": "Swaroop Swami",
+            "score": 1,
+            "feedback": "Incomplete answer, lacks background and experience details.",
+            "evaluated_at": "2026-06-01T07:25:53.180175"
+        },
+        {
+            "question": "It seems like we just started the interview and the candidate's answer was incomplete. Let's ask a follow-up question to get more information about their background and experience. \n\nCan you please tell me about your educational background and any relevant projects or experiences you've had in the field of data analytics and machine learning?",
+            "answer": "Currently projects number LSTM number four dot chart box",
+            "score": 2,
+            "feedback": "Incomplete and unclear answer.",
+            "evaluated_at": "2026-06-01T07:26:34.584394"
+        },
+        {
+            "question": "It seems like your previous answers were a bit unclear, and we didn't get a chance to understand your background and experience in data analytics and machine learning. Let's try to simplify things. Can you tell me about your educational background, specifically what you studied during your Bachelor of Technology degree at Bapatla Engineering College?",
+            "answer": "Beta science",
+            "score": 1,
+            "feedback": "Answer is incomplete and irrelevant.",
+            "evaluated_at": "2026-06-01T07:27:09.528347"
+        },
+        {
+            "question": "It seems like we're having a bit of trouble understanding your educational background. Let's try to simplify things. You mentioned you have a Bachelor of Technology degree from Bapatla Engineering College, but you didn't specify what you studied. Can you tell me what branch or field of engineering you specialized in during your Bachelor of Technology degree?",
+            "answer": "Story Data",
+            "score": 1,
+            "feedback": "Answer is irrelevant and lacks technical details.",
+            "evaluated_at": "2026-06-01T07:27:43.823914"
+        },
+        {
+            "question": "It seems like we're having a bit of trouble understanding your educational background and technical skills. Let's try to simplify things and focus on your experience in data analytics and machine learning. You mentioned in your resume that you developed a Support Vector Machine (SVM) classifier to predict breast cancer using the Breast Cancer Wisconsin dataset. Can you tell me more about this project, such as what motivated you to choose this dataset and how you handled any challenges that arose during the development of the classifier?",
+            "answer": "That is 2 way communication, I have prepared a duplex motor.",
+            "score": 1,
+            "feedback": "Irrelevant answer, failed to address the question.",
+            "evaluated_at": "2026-06-01T07:28:36.252989"
+        },
+        {
+            "question": "It seems like we're having a bit of trouble connecting the dots between your experiences and technical skills. Let's try to simplify things and focus on your experience in data analytics and machine learning. You mentioned in your resume that you worked on a project involving stock price prediction using a hybrid LSTM-SVM model. Can you tell me what motivated you to choose this project, and what were some of the key challenges you faced while working on it?",
+            "answer": "Ball",
+            "score": 1,
+            "feedback": "Irrelevant answer.",
+            "evaluated_at": "2026-06-01T07:29:22.687177"
+        },
+        {
+            "question": "It seems like we're having a bit of trouble understanding your technical skills and experiences. Let's try to simplify things and focus on your experience in data analytics and machine learning. You mentioned in your resume that you utilized Python libraries such as Pandas, NumPy, Scikit-learn, Matplotlib, and Seaborn for data exploration, visualization, and result interpretation. Can you tell me about a time when you used one of these libraries to solve a problem or complete a project, and what",
+            "answer": "Deeniki context undaa?",
+            "score": 1,
+            "feedback": "Failed to address the question.",
+            "evaluated_at": "2026-06-01T07:30:08.461583"
+        }
+    ]
+}

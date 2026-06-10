@@ -1,0 +1,12 @@
+{
+    "candidate_name": "stream-6c960854-cfe4-4461-9227-9600ab8c0ef8",
+    "evaluations": [
+        {
+            "question": "Good Night. Welcome aboard. Let's start by getting to know you better. Let's start with an introduction. Please tell me about yourself.",
+            "answer": "Got the good",
+            "score": 1,
+            "feedback": "Incomplete introduction.",
+            "evaluated_at": "2026-06-04T16:14:43.770385"
+        }
+    ]
+}

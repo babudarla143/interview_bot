@@ -1,0 +1,19 @@
+{
+    "candidate_name": "stream-e7c8c1a5-e9b8-46cc-ae97-ada72cbd2481",
+    "evaluations": [
+        {
+            "question": "Good Night. I appreciate your time today. Let's begin the interview. Can you walk me through your background and experience?",
+            "answer": "No, I don't want to explain.",
+            "score": 1,
+            "feedback": "Failed to provide relevant background information.",
+            "evaluated_at": "2026-06-04T16:30:55.596885"
+        },
+        {
+            "question": "Good Night. I appreciate your time today. Let's begin the interview. Can you walk me through your background and experience?",
+            "answer": "Rate Limited Avutundi",
+            "score": 1,
+            "feedback": "Answer is incomplete and irrelevant.",
+            "evaluated_at": "2026-06-04T16:31:00.092939"
+        }
+    ]
+}
