@@ -1,0 +1,82 @@
+{
+    "candidate_name": "stream-f20bdbd3-3d9a-4195-a591-31b41e1cae8a",
+    "evaluations": [
+        {
+            "question": "Good Night. Thank you for joining us. We'll begin with a few introductory questions. I'd like to know more about you. Could you introduce yourself?",
+            "answer": "Yeah, um, I'm Haribabu, I'm",
+            "score": 1,
+            "feedback": "Evaluation failed.",
+            "evaluated_at": "2026-06-14T18:02:20.303733"
+        },
+        {
+            "question": "I see. You've started to introduce yourself, but it seems like we just got started. Can you tell me more about your background and how you became interested in AI and software engineering?",
+            "answer": "Yeah, after my graduation, I have interested in AMLN. I got internship in the natural climate and ecosystem. They have given me some training. Through that I got interest. I have developed the production level systems like projects, Pragati, Traffic IQ and Callworth. In that Pragati is artificial intelligence board that is personalized advisories for the farmers and by Q is based on the images whenever a user uploads the image.",
+            "score": 5,
+            "feedback": "The candidate provided some relevant information about their background and interests in AI and software engineering, but the explanation was unclear and lacked specific details about their experience and skills. A more coherent and detailed account of their projects and how they relate to AI and software engineering would have strengthened their answer.",
+            "evaluated_at": "2026-06-14T18:03:12.719771"
+        },
+        {
+            "question": "Interesting. You've developed production-level systems like Pragati, which provides personalized advisories for farmers. Can you elaborate on the RAG pipeline you implemented in Pragati?",
+            "answer": "Yeah, sure. Actually, I have prepared the they are giving me the management given me the data set. I have pre-processed that using some pre-processing methods. After that, I have inserted it into Quotent. After Quotent, I follow the some retrieval RAG techniques like ANN and hierarchical small small small scale collection and in that also",
+            "score": 4,
+            "feedback": "The candidate attempted to describe the RAG pipeline and mentioned some relevant techniques, but the explanation was vague and lacked specific details, showing a limited understanding of the concept.",
+            "evaluated_at": "2026-06-14T18:04:03.613815"
+        },
+        {
+            "question": "Interesting. You've implemented RAG techniques like ANN and hierarchical retrieval in Pragati. How did you handle chunking and indexing in your hierarchical RAG approach?",
+            "answer": "So hierarchical rag and chunking means so I have I have converted into chunking so the advisories as it is I have uploaded in and retrieving in the process I have followed the hierarchical small scale collection it means it's in the ANN it is retrieving method that is called",
+            "score": 4,
+            "feedback": "The candidate attempts to discuss hierarchical RAG and chunking, but the explanation is unclear and lacks specific details. A stronger answer would have provided a more coherent overview of how chunking and indexing were handled in the hierarchical RAG approach.",
+            "evaluated_at": "2026-06-14T18:04:51.030983"
+        },
+        {
+            "question": "Interesting. You've implemented hierarchical RAG with chunking for advisories, using a retrieval method called ANN. Can you elaborate on how you optimized the ANN retrieval process for efficient advisory retrieval?",
+            "answer": "Sorry, I forgot that actually. I have implemented but",
+            "score": 2,
+            "feedback": "The candidate failed to provide a meaningful explanation of optimizing the ANN retrieval process, showing a significant lack of understanding of the topic, and only acknowledged having implemented it without providing any details.",
+            "evaluated_at": "2026-06-14T18:05:20.517707"
+        },
+        {
+            "question": "Interesting. You seemed to struggle with explaining the optimization of the ANN retrieval process. Let's move on to a different topic. Can you tell me about your experience with computer vision, specifically the YOLO models you used in the CROPIC Demo project?",
+            "answer": "Okay, uh, I mean previously I have implemented so many deep learning models like uh EfficientNet and VGG and ResNet. Uh, after all exploring the deep learning models, we are going with YOLO model, YOLO only once. That is perfectly detecting the accurately for object detection. So object means we used for only pest and insects. Reduction for diseases, so we go for, we go",
+            "score": 4,
+            "feedback": "The candidate mentioned relevant deep learning models and YOLO, but the explanation was unclear and lacked specific details about their experience with YOLO in the CROPIC Demo project, failing to provide a coherent overview of their work.",
+            "evaluated_at": "2026-06-14T18:06:17.765499"
+        },
+        {
+            "question": "Interesting. You've had experience with various deep learning models like EfficientNet, VGG, and ResNet, and you chose YOLO for object detection in the CROPIC Demo project. What specific aspects of the YOLO architecture made it more suitable for detecting pests and insects in your use case?",
+            "answer": "So basically, YOLO is focused on the object. So it is designed, it is designed for the object detection. So wherever we have annotated the data, so it is, it masked the that location or any object in the image that's stored in the some binary format. So whenever that image or same replica is uploaded by the user, So it will automatically detect accurately.",
+            "score": 6,
+            "feedback": "The candidate demonstrated a basic understanding of YOLO's object detection capabilities, but lacked specific details about the architecture's aspects that made it suitable for the task, such as its real-time detection and ability to handle small objects like insects.",
+            "evaluated_at": "2026-06-14T18:07:21.863625"
+        },
+        {
+            "question": "Nice. You've provided a clear explanation of the YOLO architecture's suitability for object detection in the CROPIC Demo project. Can you elaborate on how you handled class imbalance issues when training the YOLO model for pest and insect detection?",
+            "answer": "So basically in the annotation stage, we have collected so many models like 50k images for that we have annotated manually. So if we have more images",
+            "score": 4,
+            "feedback": "The candidate started to address the annotation stage and image collection, but failed to provide a clear explanation of how class imbalance issues were handled during YOLO model training, which is crucial for accurate pest and insect detection.",
+            "evaluated_at": "2026-06-14T18:08:05.794051"
+        },
+        {
+            "question": "Interesting. You've collected 50k images for annotation, which is a significant dataset. How did you handle the annotation process to ensure consistency and accuracy across such a large number of images?",
+            "answer": "So annotation is handled by the manager manually. There are a lot of people annotated manually. So in the training process, we need to focus on the main data set division like testing and",
+            "score": 4,
+            "feedback": "The candidate acknowledged the need for annotation, but the answer lacked depth and specifics on how consistency and accuracy were ensured across the large dataset, such as quality control measures or annotation guidelines.",
+            "evaluated_at": "2026-06-14T18:08:45.157484"
+        },
+        {
+            "question": "Nice. You mentioned that annotation is handled by the manager manually and that there are a lot of people annotating manually. Can you elaborate on how you ensured data quality and consistency across these manual annotations?",
+            "answer": "Yeah, in that annotation we have implemented like one image having multiple positions. Like we have created duplicates like rotating and some rotating, clipping and for one image we have created the 10 image replicas in a different format. So in that way it the model trains well and in that in the training section we have divided into equal parts of the training and",
+            "score": 4,
+            "feedback": "The candidate attempts to discuss data augmentation techniques, but fails to directly address how data quality and consistency are ensured across manual annotations, which is the core of the question.",
+            "evaluated_at": "2026-06-14T18:09:40.000339"
+        },
+        {
+            "question": "Nice. You mentioned that annotation is handled by the manager manually and that there are a lot of people annotating manually. Can you elaborate on how you ensured data quality and consistency across these manual annotations?",
+            "answer": "Testing",
+            "score": 1,
+            "feedback": "The answer is completely off-topic and does not address the question about ensuring data quality and consistency across manual annotations, a relevant explanation or any meaningful insight is missing.",
+            "evaluated_at": "2026-06-14T18:09:41.799261"
+        }
+    ]
+}

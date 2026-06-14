@@ -353,8 +353,6 @@ async def interview(payload: ChatRequest):
 
 
 
-        await add_history(session_id, "answer", user_text)
-
         next_question = await process_answer(
             session=session,
             user_text=user_text

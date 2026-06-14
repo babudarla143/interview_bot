@@ -413,10 +413,21 @@ async def _send_stop(
  
 async def _send_clear(ws: WebSocket, stream_sid: str):
     """
-    Tell ConVox to stop playing the current audio queue (barge-in / interruption).
+    Tell ConVox / browser to stop playing the current audio queue (barge-in).
     """
     await ws.send_text(json.dumps({
         "event":      "clear",
+        "stream_sid": stream_sid,
+    }))
+
+
+async def _send_processing(ws: WebSocket, stream_sid: str):
+    """
+    Tell the browser client that the bot is now processing (ASR + LLM + TTS).
+    The browser should mute its mic immediately — don't wait for the media event.
+    """
+    await ws.send_text(json.dumps({
+        "event":      "processing",
         "stream_sid": stream_sid,
     }))
  
@@ -486,10 +497,12 @@ async def convox_websocket(websocket: WebSocket):
                     mobile_number=sess["mobile_number"],
                 )
  
-                # VAD at negotiated sample rate
+                # VAD at negotiated sample rate.
+                # 1000 ms silence required before treating a pause as utterance-end;
+                # 500 ms was too short — mid-sentence pauses were triggering early sends.
                 sess["vad"] = StreamingVAD(
                     sample_rate=sess["sample_rate"],
-                    min_silence_duration_ms=500,
+                    min_silence_duration_ms=1000,
                 )
  
                 logger.info(
@@ -502,77 +515,90 @@ async def convox_websocket(websocket: WebSocket):
             elif event == "media":
                 if stream_sid is None:
                     continue   # "start" not received yet — skip
- 
-                # While the bot is speaking, ignore incoming audio (no barge-in)
-                if is_assistant_speaking(stream_sid):
-                    continue
- 
+
                 b64_payload = data.get("media", {}).get("payload", "")
                 if not b64_payload:
                     continue
- 
+
                 # Decode base64 → raw PCM bytes
                 try:
                     pcm_bytes = base64.b64decode(b64_payload)
                 except Exception:
                     logger.warning("Failed to decode base64 payload — skipping chunk")
                     continue
- 
+
                 vad: StreamingVAD | None = sess.get("vad")
                 if vad is None:
                     continue
- 
+
+                # ── Duplex: while bot is speaking/processing, still run VAD
+                # so we can detect a barge-in (user interrupting the bot).
+                if is_assistant_speaking(stream_sid):
+                    vad_result = vad.process_chunk(pcm_bytes)
+                    if vad_result and vad_result["event"] == "speech_started":
+                        logger.info("Session %s — barge-in detected, clearing bot audio", stream_sid)
+                        clear_speaking_state(stream_sid)
+                        vad.reset()
+                        await _send_clear(websocket, stream_sid)
+                    continue   # never process speech_ended while bot is active
+
                 vad_event = vad.process_chunk(pcm_bytes)
                 if vad_event is None:
                     continue
- 
+
                 if vad_event["event"] == "speech_started":
                     logger.debug("Session %s — speech started", stream_sid)
                     continue
- 
+
                 if vad_event["event"] != "speech_ended":
                     continue
- 
-                # ---- Speech ended: transcribe + get AI response ----
+
+                # ── Speech ended: lock the session immediately so no second
+                # utterance can be processed while ASR / LLM / TTS is running.
                 logger.info("Session %s — utterance complete, processing", stream_sid)
- 
-                session_lock = await acquire_session_lock_async(stream_sid)
+                set_assistant_speaking(stream_sid, True)
+                await _send_processing(websocket, stream_sid)
+
+                response = None
                 try:
-                    request_lock = await acquire_request_lock_async(stream_sid)
+                    session_lock = await acquire_session_lock_async(stream_sid)
                     try:
-                        session_data  = get_session(stream_sid)
-                        mobile_number = (
-                            session_data.get("mobile_number", sess["mobile_number"])
-                            if session_data else sess["mobile_number"]
-                        )
-                        # response = await process_audio_chunk(
-                        #     session_id=stream_sid,
-                        #     mobile_number=mobile_number,
-                        #     audio_bytes=vad_event["audio"],
-                        # )
-                        
-                        response = await process_audio_chunk(
-                            session_id=stream_sid,
-                            audio_bytes=vad_event["audio"],
-                        )
+                        request_lock = await acquire_request_lock_async(stream_sid)
+                        try:
+                            session_data  = get_session(stream_sid)
+                            mobile_number = (
+                                session_data.get("mobile_number", sess["mobile_number"])
+                                if session_data else sess["mobile_number"]
+                            )
+                            response = await process_audio_chunk(
+                                session_id=stream_sid,
+                                audio_bytes=vad_event["audio"],
+                            )
+                        finally:
+                            release_request_lock(request_lock)
                     finally:
-                        release_request_lock(request_lock)
-                finally:
-                    release_session_lock(session_lock)
- 
+                        release_session_lock(session_lock)
+                except Exception:
+                    logger.exception("Session %s — processing failed", stream_sid)
+                    clear_speaking_state(stream_sid)
+                    continue
+
+                if response is None:
+                    clear_speaking_state(stream_sid)
+                    continue
+
                 response_text = response.get("text", "")
-                audio_b64 = response.get("audio_base64", "")
+                audio_b64     = response.get("audio_base64", "")
                 end_call_flag = response.get("end_call", False)
- 
+
                 logger.info(
                     "Session %s — AI text: %r  end_call=%s",
                     stream_sid, response_text, end_call_flag,
                 )
- 
-                # ---- Send audio reply to ConVox (media event) ----
-                # ConVox plays this to the caller
+
+                # ── Send audio reply to ConVox (media event) ──────────────
+                # speaking flag was already set above; clear it if no audio.
                 if audio_b64:
-                    set_assistant_speaking(stream_sid, True)
                     sess["seq"]   += 1
                     sess["chunk"] += 1
                     await _send_media(
@@ -583,6 +609,9 @@ async def convox_websocket(websocket: WebSocket):
                         chunk=sess["chunk"],
                     )
                     logger.info("Session %s — media (audio) sent to ConVox", stream_sid)
+                else:
+                    # No audio to play — unlock immediately so user can speak
+                    clear_speaking_state(stream_sid)
  
                 # ---- Queue confirm-booking if triggered ----
                 # Will fire once ConVox sends "mark" (audio playback finished)

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
 
 // ─── CONFIG ──────────────────────────────────────────────────────────────────
-const WS_URL        = "ws://localhost:8743/api/call-info/ai-booking";
+const WS_URL        = "ws://localhost:7435/api/v2/interview-webrtc";
 const MOBILE_NUMBER = "8658925693";
 const STREAM_SID    = () => `stream-${crypto.randomUUID()}`;
 const CALL_SID      = () => `call-${crypto.randomUUID()}`;
@@ -205,14 +205,26 @@ function createMusicScheduler() {
 
 // ─── STATUS ────────────────────────────────────────────────────────────────
 const STATUS_LABEL = {
-  idle: "Idle", connecting: "Connecting…", connected: "Connected — listening",
-  listening: "Listening…", processing: "Processing…", speaking: "Bot speaking…",
-  error: "Error", closed: "Disconnected",
+  idle:       "Idle",
+  connecting: "Connecting…",
+  connected:  "Ready — waiting for you",
+  listening:  "Listening…",
+  processing: "Bot thinking…",
+  speaking:   "Bot speaking…",
+  bargein:    "You interrupted — listening",
+  error:      "Error",
+  closed:     "Disconnected",
 };
 const STATUS_COLOR = {
-  idle: "#888780", connecting: "#EF9F27", connected: "#1D9E75",
-  listening: "#378ADD", processing: "#7F77DD", speaking: "#D85A30",
-  error: "#E24B4A", closed: "#888780",
+  idle:       "#888780",
+  connecting: "#EF9F27",
+  connected:  "#1D9E75",
+  listening:  "#378ADD",
+  processing: "#7F77DD",
+  speaking:   "#D85A30",
+  bargein:    "#E2A020",
+  error:      "#E24B4A",
+  closed:     "#888780",
 };
 
 // ─── COMPONENT ─────────────────────────────────────────────────────────────
@@ -231,10 +243,11 @@ export default function VoiceRecorder() {
   const callSidRef       = useRef(CALL_SID());
   const seqRef           = useRef(0);
   const chunkRef         = useRef(0);
-  const isBotSpeakingRef = useRef(false);
-  const botPlayQueueRef  = useRef(Promise.resolve());
-  const musicRef         = useRef(null);   // createMusicScheduler() instance
-  const logRef           = useRef(null);
+  const isBotSpeakingRef    = useRef(false);
+  const botPlayQueueRef     = useRef(Promise.resolve());
+  const musicRef            = useRef(null);   // createMusicScheduler() instance
+  const logRef              = useRef(null);
+  const listeningTimerRef   = useRef(null);   // debounce: resets "listening" → "connected"
 
   const addLog = useCallback((dir, event, detail = "") => {
     setEventLog(prev => [
@@ -331,15 +344,22 @@ export default function VoiceRecorder() {
       addLog("in", ev || "unknown", JSON.stringify(data).slice(0, 120));
     }
 
+    // ── processing — server locked the session, bot is thinking ────────
+    // Set the speaking flag NOW (before media arrives) so the mic stops
+    // sending audio immediately and closes the race window.
+    if (ev === "processing") {
+      isBotSpeakingRef.current = true;
+      musicRef.current?.setMuted(true);
+      setStatus("processing");
+      return;
+    }
+
     // ── media ──────────────────────────────────────────────────────────
     if (ev === "media") {
       const b64 = data.media?.payload;
       if (!b64) return;
 
       if (track === "music") {
-        // Decode base64 → raw bytes and hand to the music scheduler.
-        // The scheduler accumulates chunks and plays them gaplessly — no
-        // individual decodeAudioData calls, no gaps, no giz-giz noise.
         try {
           const binary   = atob(b64);
           const rawBytes = new Uint8Array(binary.length);
@@ -350,9 +370,9 @@ export default function VoiceRecorder() {
       }
 
       // ── BOT SPEECH CHUNK ─────────────────────────────────────────────
+      // isBotSpeakingRef is already true from the "processing" event above.
       botPlayQueueRef.current = botPlayQueueRef.current.then(async () => {
         isBotSpeakingRef.current = true;
-        // Mute music for the entire duration of bot speech
         musicRef.current?.setMuted(true);
         setStatus("speaking");
         try {
@@ -362,7 +382,6 @@ export default function VoiceRecorder() {
           setError("Bot audio playback failed: " + e.message);
         }
         isBotSpeakingRef.current = false;
-        // Unmute music — scheduler will resume from "now" cleanly
         musicRef.current?.setMuted(false);
         setStatus("connected");
         sendMarkAfterBot();
@@ -376,11 +395,14 @@ export default function VoiceRecorder() {
       return;
     }
 
+    // ── clear — server detected barge-in or explicit interrupt ─────────
     if (ev === "clear") {
       botPlayQueueRef.current  = Promise.resolve();
       isBotSpeakingRef.current = false;
       musicRef.current?.setMuted(false);
-      setStatus("connected");
+      setStatus("bargein");
+      // Brief visual flash then back to ready
+      setTimeout(() => setStatus(s => s === "bargein" ? "connected" : s), 1200);
       return;
     }
   }, [addLog, sendMarkAfterBot]);
@@ -394,9 +416,35 @@ export default function VoiceRecorder() {
     const processor = ctx.createScriptProcessor(VAD_CHUNK, 1, 1);
     processorRef.current = processor;
     processor.onaudioprocess = (e) => {
-      if (isBotSpeakingRef.current) return;
       if (wsRef.current?.readyState !== WebSocket.OPEN) return;
-      sendMediaChunk(pcmToBase64(e.inputBuffer.getChannelData(0)));
+
+      const samples = e.inputBuffer.getChannelData(0);
+
+      // Compute RMS so we know if the user is actually making sound.
+      let sum = 0;
+      for (let i = 0; i < samples.length; i++) sum += samples[i] * samples[i];
+      const rms = Math.sqrt(sum / samples.length);
+
+      if (isBotSpeakingRef.current) {
+        // Duplex / barge-in path: forward audio to the server only when the
+        // user is clearly speaking (above silence floor).  The server-side
+        // Silero VAD will fire speech_started and send us a "clear" event,
+        // stopping bot playback and switching back to listening.
+        if (rms > 0.02) sendMediaChunk(pcmToBase64(samples));
+        return;
+      }
+
+      // Normal listening path: send every chunk; light up "Listening" while
+      // the user's voice is audible, then auto-reset after 1.5 s of silence.
+      if (rms > 0.01) {
+        setStatus("listening");
+        clearTimeout(listeningTimerRef.current);
+        listeningTimerRef.current = setTimeout(
+          () => setStatus(s => s === "listening" ? "connected" : s),
+          1500,
+        );
+      }
+      sendMediaChunk(pcmToBase64(samples));
     };
     source.connect(processor);
     processor.connect(ctx.destination);
@@ -404,6 +452,7 @@ export default function VoiceRecorder() {
 
   // ── Cleanup ─────────────────────────────────────────────────────────────
   const cleanup = useCallback(() => {
+    clearTimeout(listeningTimerRef.current);
     musicRef.current?.stop();
     musicRef.current = null;
     try { processorRef.current?.disconnect(); }  catch (_) {}
@@ -521,13 +570,30 @@ export default function VoiceRecorder() {
 
         <div style={styles.controls}>
           <button style={{ ...styles.btn, ...styles.btnGreen }} onClick={startSession} disabled={isRunning}>
-            ▶ Start Session
+            ▶ Start
           </button>
           <button style={{ ...styles.btn, ...styles.btnRed }} onClick={stopSession} disabled={!isRunning}>
             ■ Stop
           </button>
-          <button style={{ ...styles.btn, ...styles.btnGray }} onClick={sendClear} disabled={!isRunning}>
-            ✕ Send Clear
+          <button
+            style={{
+              ...styles.btn,
+              background: status === "speaking" || status === "processing" ? "#b45309" : "#1e2535",
+              color: status === "speaking" || status === "processing" ? "#fff" : "#85B7EB",
+              border: "1px solid #2a3248",
+              opacity: (isRunning && (status === "speaking" || status === "processing")) ? 1 : 0.4,
+            }}
+            onClick={() => {
+              // Interrupt the bot: stop local playback and tell the server.
+              botPlayQueueRef.current  = Promise.resolve();
+              isBotSpeakingRef.current = false;
+              musicRef.current?.setMuted(false);
+              sendClear();
+              setStatus("connected");
+            }}
+            disabled={!isRunning || (status !== "speaking" && status !== "processing")}
+          >
+            ⏹ Interrupt
           </button>
         </div>
 
@@ -582,7 +648,7 @@ export default function VoiceRecorder() {
         </div>
 
         <div style={styles.footer}>
-          Music: gapless PCM scheduler · pauses during bot speech · resumes on mark
+          Duplex: mic active during bot speech for barge-in · 1 s VAD silence threshold
         </div>
       </div>
     </div>

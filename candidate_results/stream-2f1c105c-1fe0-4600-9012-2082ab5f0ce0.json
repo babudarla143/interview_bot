@@ -1,0 +1,54 @@
+{
+    "candidate_name": "stream-2f1c105c-1fe0-4600-9012-2082ab5f0ce0",
+    "evaluations": [
+        {
+            "question": "Good Night. It's a pleasure to meet you. Let's begin the interview. Can you walk me through your background and experience?",
+            "answer": "Okay, I am Haribabu. I am graduated in Bapatla Engineering College in Data Streaming of Data Science. I am currently working as a AML engineer in",
+            "score": 5,
+            "feedback": "The candidate provided some basic background information, but the answer lacked depth and detail about their experience and skills. A more comprehensive overview of their education, work experience, and relevant accomplishments would have been more impressive.",
+            "evaluated_at": "2026-06-14T17:53:43.122970"
+        },
+        {
+            "question": "Interesting. What about your projects?",
+            "answer": "I have developed three projects. One is Pragati that is artificial artificial intelligence personalized advice for the farmer and one more is crop IQ it is detecting the pest and diseases by uploading the images and one more is callbot to create the farmer advisories using rag systems and",
+            "score": 6,
+            "feedback": "The candidate provided a good overview of their projects, including their focus areas such as artificial intelligence and crop disease detection. However, the explanation lacked depth and specific details about the projects' technical implementation and outcomes.",
+            "evaluated_at": "2026-06-14T17:54:14.477616"
+        },
+        {
+            "question": "Great. What about your experience with DevOps and cloud deployment?",
+            "answer": "I have developed",
+            "score": 2,
+            "feedback": "The answer is incomplete and lacks any meaningful information about the candidate's experience with DevOps and cloud deployment, failing to provide even a basic overview of their skills in this area.",
+            "evaluated_at": "2026-06-14T17:54:26.162388"
+        },
+        {
+            "question": "Interesting. What about your education in Data Science?",
+            "answer": "I have completed, I have graduated in Bapatla Engineering College, it's streaming of Data Science.",
+            "score": 5,
+            "feedback": "The candidate provided some basic information about their education in Data Science, but the answer lacked depth and specificity about their program and accomplishments. More details about their coursework, projects, or relevant skills would have strengthened their response.",
+            "evaluated_at": "2026-06-14T17:54:41.606028"
+        },
+        {
+            "question": "Great. What about your skills in NLP?",
+            "answer": "NLP",
+            "score": 1,
+            "feedback": "The answer is completely incomplete, lacking any meaningful explanation of NLP concepts or techniques. A more detailed response discussing topics such as language models, text processing, or sentiment analysis would be expected.",
+            "evaluated_at": "2026-06-14T17:54:50.829092"
+        },
+        {
+            "question": "Interesting. What about your experience with computer vision?",
+            "answer": "Uh, for computer vision, I have developed the one model to predict the images and using images, predicting the pest and diseases. Uh, whenever a user uploaded the images that predict the pest and image, in that I have used the YOLO model. Uh, it's accurate for insect detections or pest detections for uh",
+            "score": 6,
+            "feedback": "The candidate demonstrated some experience with computer vision by mentioning the use of the YOLO model for pest and disease detection, but lacked depth and clarity in their explanation, failing to provide specific details about the model's performance or the challenges they faced.",
+            "evaluated_at": "2026-06-14T17:55:51.236230"
+        },
+        {
+            "question": "Interesting. What about your experience with machine learning?",
+            "answer": "In the machine learning, I have, generally machine learning is a beginner level of the AML engineer. So in that, I have developed using image identification using different models.",
+            "score": 5,
+            "feedback": "The candidate shows a correct direction by mentioning machine learning and image identification, but lacks depth and clarity in their explanation, failing to specify the models used or the context of their experience.",
+            "evaluated_at": "2026-06-14T17:56:19.921573"
+        }
+    ]
+}
